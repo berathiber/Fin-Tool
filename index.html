@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FinCalc Pro - Mobile Edition</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        /* THEME VARIABLES (Unchanged) */
+        :root{--transition-speed:0.35s;--radius-sm:10px;--radius-md:16px;--radius-lg:24px;--radius-xl:32px}
+        [data-theme="dark"]{--primary:#6366f1;--primary-dark:#4f46e5;--primary-light:#818cf8;--primary-glow:rgba(99,102,241,0.15);--primary-glow-strong:rgba(99,102,241,0.25);--secondary:#8b5cf6;--accent:#06b6d4;--accent-glow:rgba(6,182,212,0.15);--success:#10b981;--success-bg:rgba(16,185,129,0.1);--success-border:rgba(16,185,129,0.2);--warning:#f59e0b;--warning-bg:rgba(245,158,11,0.1);--warning-border:rgba(245,158,11,0.2);--danger:#ef4444;--danger-bg:rgba(239,68,68,0.1);--danger-border:rgba(239,68,68,0.2);--info:#3b82f6;--info-bg:rgba(59,130,246,0.1);--info-border:rgba(59,130,246,0.2);--syria:#ef4444;--syria-bg:rgba(239,68,68,0.08);--syria-border:rgba(239,68,68,0.2);--bg-body:#09090b;--bg-appbar:rgba(24,24,27,0.85);--bg-card:rgba(24,24,27,0.6);--bg-card-solid:#18181b;--bg-card-hover:rgba(39,39,42,0.8);--bg-input:rgba(39,39,42,0.6);--bg-input-solid:#27272a;--bg-dropdown:#27272a;--bg-elevated:rgba(39,39,42,0.95);--text-primary:#fafafa;--text-secondary:#a1a1aa;--text-muted:#71717a;--text-inverse:#09090b;--border-color:rgba(63,63,70,0.5);--border-subtle:rgba(63,63,70,0.3);--shadow-sm:0 1px 2px rgba(0,0,0,0.3);--shadow-md:0 4px 16px rgba(0,0,0,0.3);--shadow-lg:0 8px 32px rgba(0,0,0,0.4);--shadow-xl:0 16px 64px rgba(0,0,0,0.5);--shadow-glow:0 0 40px rgba(99,102,241,0.15);--overlay-bg:rgba(0,0,0,0.7);--gradient-subtle:linear-gradient(135deg,rgba(99,102,241,0.05),rgba(139,92,246,0.05));--gradient-primary:linear-gradient(135deg,#6366f1,#8b5cf6);--gradient-danger:linear-gradient(135deg,#ef4444,#f97316);--gradient-warm:linear-gradient(135deg,#f59e0b,#ef4444);}
+        [data-theme="light"]{--primary:#6366f1;--primary-dark:#4f46e5;--primary-light:#818cf8;--primary-glow:rgba(99,102,241,0.08);--primary-glow-strong:rgba(99,102,241,0.15);--secondary:#8b5cf6;--accent:#0891b2;--accent-glow:rgba(8,145,178,0.08);--success:#059669;--success-bg:rgba(5,150,105,0.06);--success-border:rgba(5,150,105,0.15);--warning:#d97706;--warning-bg:rgba(217,119,6,0.06);--warning-border:rgba(217,119,6,0.15);--danger:#dc2626;--danger-bg:rgba(220,38,38,0.06);--danger-border:rgba(220,38,38,0.15);--info:#2563eb;--info-bg:rgba(37,99,235,0.06);--info-border:rgba(37,99,235,0.15);--syria:#dc2626;--syria-bg:rgba(220,38,38,0.04);--syria-border:rgba(220,38,38,0.12);--bg-body:#f8fafc;--bg-appbar:rgba(255,255,255,0.9);--bg-card:rgba(255,255,255,0.7);--bg-card-solid:#ffffff;--bg-card-hover:rgba(248,250,252,0.9);--bg-input:rgba(241,245,249,0.8);--bg-input-solid:#f1f5f9;--bg-dropdown:#ffffff;--bg-elevated:rgba(255,255,255,0.98);--text-primary:#0f172a;--text-secondary:#475569;--text-muted:#94a3b8;--text-inverse:#ffffff;--border-color:rgba(226,232,240,0.8);--border-subtle:rgba(226,232,240,0.5);--shadow-sm:0 1px 2px rgba(0,0,0,0.04);--shadow-md:0 4px 16px rgba(0,0,0,0.06);--shadow-lg:0 8px 32px rgba(0,0,0,0.08);--shadow-xl:0 16px 64px rgba(0,0,0,0.1);--shadow-glow:0 0 40px rgba(99,102,241,0.08);--overlay-bg:rgba(15,23,42,0.5);--gradient-subtle:linear-gradient(135deg,rgba(99,102,241,0.03),rgba(139,92,246,0.03));--gradient-primary:linear-gradient(135deg,#6366f1,#8b5cf6);--gradient-danger:linear-gradient(135deg,#dc2626,#ea580c);--gradient-warm:linear-gradient(135deg,#d97706,#dc2626);}
+        
+        /* GLOBAL MOBILE RESETS */
+        *{box-sizing:border-box;margin:0;padding:0; -webkit-tap-highlight-color:transparent;}
+        body{font-family:'Inter',sans-serif;background:var(--bg-body);min-height:100vh;color:var(--text-secondary);transition:background var(--transition-speed);overflow-x:hidden; padding-bottom: 180px;} /* Padding for bottom fixed bar */
+        body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 50% -10%,var(--primary-glow-strong),transparent 60%);pointer-events:none;z-index:0}
+        
+        /* MOBILE APP TOP BAR */
+        .app-header { position: sticky; top: 0; z-index: 100; background: var(--bg-appbar); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border-color); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-icon { width: 36px; height: 36px; background: var(--gradient-primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; box-shadow: var(--shadow-sm); }
+        .logo-text h1 { font-size: 1rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em; }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
+        .icon-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-primary); font-size: 1.1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        
+        /* THEME TOGGLE MINI */
+        .theme-switch{position:relative;width:40px;height:24px;display:inline-block;margin-left:4px}
+        .theme-switch input{opacity:0;width:0;height:0}
+        .theme-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#3f3f46;transition:0.4s;border-radius:24px}
+        .theme-slider:before{position:absolute;content:"🌙";height:18px;width:18px;left:3px;bottom:3px;background:#fff;transition:0.4s;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px}
+        .theme-switch input:checked+.theme-slider{background:var(--primary)}
+        .theme-switch input:checked+.theme-slider:before{transform:translateX(16px);content:"☀️"}
+
+        /* QUICK RATES STRIP (Horizontal) */
+        .rates-strip { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--bg-card); border-bottom: 1px solid var(--border-subtle); overflow-x: auto; white-space: nowrap; position: relative; z-index: 10; font-size: 0.75rem; }
+        .rates-strip::-webkit-scrollbar { display: none; }
+        .live-badge{display:flex;align-items:center;gap:4px;font-size:0.6rem;color:var(--success);font-weight:700;background:var(--success-bg);padding:3px 8px;border-radius:20px;border:1px solid var(--success-border);}
+        .live-badge::before{content:'';width:6px;height:6px;background:var(--success);border-radius:50%;animation:pulse 2s infinite}
+        @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+        .rate-row { display: inline-flex; align-items: center; gap: 6px; }
+        .rate-row .currency img { width: 16px; height: 11px; border-radius: 2px; }
+        .rate-row .value { font-weight: 700; color: var(--text-primary); font-family: monospace; }
+        
+        /* MOBILE TAB BAR (Horizontal Scroll) */
+        .mobile-nav { display: flex; overflow-x: auto; gap: 8px; padding: 12px 16px; background: var(--bg-body); position: relative; z-index: 10; scroll-snap-type: x mandatory; }
+        .mobile-nav::-webkit-scrollbar { display: none; }
+        .nav-item { scroll-snap-align: start; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 24px; color: var(--text-secondary); font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+        .nav-item img { width: 20px; height: 14px; border-radius: 2px; }
+        .nav-item.active { background: var(--primary); border-color: var(--primary); color: white; box-shadow: 0 4px 12px rgba(99,102,241,0.3); }
+        
+        /* MAIN CONTENT AREA */
+        .main-content { padding: 16px; display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; }
+        .page-title { margin-bottom: 16px; padding: 0 4px; }
+        .page-title h2 { font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
+        .page-title p { font-size: 0.85rem; color: var(--text-muted); }
+        
+        /* CARDS */
+        .calc-card, .results-card { background: var(--bg-card); backdrop-filter: blur(20px); border-radius: var(--radius-lg); padding: 20px; border: 1px solid var(--border-color); box-shadow: var(--shadow-md); position: relative; overflow: hidden; }
+        .calc-card h3, .results-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .calc-card h3 .icon { width: 32px; height: 32px; background: var(--gradient-primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+        
+        /* FORMS & INPUTS (Mobile Optimized) */
+        .form-row { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; }
+        .form-group { margin-bottom: 16px; width: 100%; }
+        label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        input, select { width: 100%; height: 48px; padding: 0 16px; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 1rem; font-weight: 500; appearance: none; }
+        input:focus, select:focus { outline: none; border-color: var(--primary); background: var(--bg-input-solid); box-shadow: 0 0 0 3px var(--primary-glow); }
+        select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 44px; }
+        
+        /* CURRENCY INPUT */
+        .currency-input { display: flex; align-items: center; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding-left: 16px; height: 48px; overflow: hidden; }
+        .currency-input img { width: 28px; height: 20px; border-radius: 4px; }
+        .currency-input select { border: none; background-color: transparent; height: 100%; }
+        .currency-input:focus-within { border-color: var(--primary); background: var(--bg-input-solid); box-shadow: 0 0 0 3px var(--primary-glow); }
+
+        /* MODE TOGGLES (Scrollable on mobile) */
+        .mode-toggle { display: flex; overflow-x: auto; gap: 8px; background: var(--bg-input); padding: 6px; border-radius: var(--radius-md); margin-bottom: 24px; border: 1px solid var(--border-subtle); scroll-snap-type: x mandatory; }
+        .mode-toggle::-webkit-scrollbar { display: none; }
+        .mode-btn { scroll-snap-align: start; flex: 1; min-width: 90px; height: 64px; background: transparent; border: none; border-radius: var(--radius-sm); color: var(--text-muted); font-size: 0.75rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; white-space: nowrap; }
+        .mode-btn img { width: 20px; height: 14px; border-radius: 2px; }
+        .mode-btn.active { background: var(--bg-card-solid); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+        .mode-btn.syria-active { background: var(--syria); color: white; }
+
+        /* SECTIONS */
+        .syria-section, .country-section, .override-zone { padding: 20px; border-radius: var(--radius-lg); margin-bottom: 20px; position: relative; }
+        .syria-section { background: var(--syria-bg); border: 1px solid var(--syria-border); }
+        .country-section { background: var(--info-bg); border: 1px solid var(--info-border); }
+        .override-zone { background: var(--warning-bg); border: 1px solid var(--warning-border); margin-top: 24px; }
+        
+        /* SECTION LABELS */
+        .syria-section::before, .override-zone::before { position: absolute; top: -10px; left: 16px; color: white; font-size: 0.6rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.5px; }
+        .syria-section::before { content: '🇸🇾 SYRIA'; background: var(--gradient-danger); }
+        .override-zone::before { content: '✏️ MANUAL'; background: var(--gradient-warm); }
+
+        /* BUTTONS & BADGES */
+        .city-selector, .ps-city-selector { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .city-btn { flex: 1; min-width: calc(50% - 4px); padding: 12px; background: var(--bg-card-solid); border: 1px solid var(--border-color); border-radius: var(--radius-sm); text-align: center; }
+        .city-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
+        .city-btn .city-name { font-weight: 700; font-size: 0.85rem; }
+        .city-btn .city-rate { font-size: 0.65rem; opacity: 0.8; margin-top: 4px; }
+        .btn-reset { width: 100%; height: 48px; background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; margin-top: 8px; }
+        .fee-tier-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 600; padding: 6px 12px; border-radius: 20px; margin-bottom: 16px; }
+        .fee-tier-badge.auto { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+        .fee-tier-badge.manual { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); }
+
+        /* RESULTS DISPLAYS */
+        .syp-result-box { background: var(--syria-bg); border: 1px solid var(--syria-border); padding: 20px; border-radius: var(--radius-lg); margin: 16px 0; text-align: center; position: relative; overflow: hidden; }
+        .syp-result-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gradient-danger); }
+        .syp-result-box .label { color: var(--syria); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+        .syp-result-box .amount { color: var(--text-primary); font-size: 1.8rem; font-weight: 800; font-family: monospace; letter-spacing: -1px; }
+        
+        .result-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+        .result-item:last-child { border-bottom: none; }
+        .result-item .label { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; }
+        .result-item .value { color: var(--text-primary); font-weight: 700; font-size: 0.95rem; font-family: monospace; }
+        .result-item.highlight .value { color: var(--primary); }
+        .result-item.syria-highlight .value { color: var(--syria); }
+        .result-divider { height: 1px; background: var(--border-subtle); margin: 8px 0; }
+        
+        .jod-box { background: var(--success-bg); border: 1px solid var(--success-border); padding: 16px; border-radius: var(--radius-md); margin: 16px 0; text-align: center; }
+        .jod-box .label { color: var(--success); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+        .jod-box .amount { color: var(--success); font-size: 1.4rem; font-weight: 800; font-family: monospace; }
+
+        /* FIXED BOTTOM ACTION BAR */
+        .bottom-action-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-elevated); padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border-color); box-shadow: 0 -10px 40px rgba(0,0,0,0.5); z-index: 90; display: flex; flex-direction: column; gap: 12px; backdrop-filter: blur(20px); border-radius: 24px 24px 0 0; }
+        .bottom-total-row { display: flex; justify-content: space-between; align-items: center; }
+        .bottom-total-row .label { color: var(--text-muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .bottom-total-row .amount { font-size: 1.8rem; font-weight: 800; color: var(--primary-light); font-family: monospace; letter-spacing: -0.03em; }
+        .bottom-action-bar.syria-mode .amount { color: var(--syria); }
+        .btn-receipt { width: 100%; height: 54px; background: var(--gradient-primary); border: none; border-radius: var(--radius-md); color: white; font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 16px rgba(99,102,241,0.3); }
+        .bottom-action-bar.syria-mode .btn-receipt { background: var(--gradient-danger); box-shadow: 0 4px 16px rgba(239,68,68,0.3); }
+
+        /* MODALS (Mobile Optimized) */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: var(--overlay-bg); backdrop-filter: blur(8px); z-index: 1000; padding: 20px; overflow-y: auto; }
+        .modal-overlay.active { display: block; animation: fadeIn 0.3s; }
+        .modal-container { background: var(--bg-card-solid); border-radius: var(--radius-xl); border: 1px solid var(--border-color); min-height: calc(100vh - 40px); display: flex; flex-direction: column; box-shadow: var(--shadow-xl); animation: modalSlide 0.4s; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--border-color); position: sticky; top: 0; background: var(--bg-card-solid); z-index: 10; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+        .modal-header h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); }
+        .modal-close { width: 36px; height: 36px; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 50%; color: var(--text-primary); font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+        .modal-body { padding: 20px; flex: 1; overflow-y: auto; }
+        .modal-footer { padding: 20px calc(20px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border-color); background: var(--bg-card-solid); border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+        .btn-print { width: 100%; height: 54px; background: var(--gradient-primary); border: none; border-radius: var(--radius-md); color: white; font-size: 1rem; font-weight: 700; }
+        
+        /* SETTINGS & API MODALS */
+        .modal-tabs { display: flex; overflow-x: auto; gap: 8px; margin-bottom: 20px; padding-bottom: 10px; scroll-snap-type: x mandatory; }
+        .modal-tabs::-webkit-scrollbar { display: none; }
+        .modal-tab { scroll-snap-align: start; flex-shrink: 0; padding: 10px 16px; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 20px; color: var(--text-muted); font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+        .modal-tab.active { background: var(--primary); color: white; border-color: transparent; }
+        .settings-section, .tab-content { display: none; }
+        .settings-section.active, .tab-content.active { display: block; animation: fadeIn 0.3s; }
+        
+        .api-source-selector { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+        .api-source-btn { padding: 16px; background: var(--bg-input); border: 2px solid var(--border-subtle); border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+        .api-source-btn.active { border-color: var(--primary); background: var(--primary-glow); }
+        .api-source-btn .source-title { font-weight: 700; font-size: 0.95rem; color: var(--text-primary); }
+        
+        .rate-table { width: 100%; min-width: 600px; /* force scroll on tiny screens if inside a wrapper */ border-collapse: collapse; }
+        .table-wrapper { overflow-x: auto; margin: 0 -20px; padding: 0 20px; }
+        .rate-table th { text-align: left; padding: 12px 8px; color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; border-bottom: 1px solid var(--border-subtle); }
+        .rate-table td { padding: 12px 8px; border-bottom: 1px solid var(--border-subtle); }
+        .rate-table input { height: 40px; padding: 0 8px; font-size: 0.85rem; }
+        .currency-cell { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-primary); }
+        .currency-cell img { width: 24px; height: 16px; border-radius: 2px; }
+
+        /* TOAST */
+        .toast { position: fixed; bottom: 120px; left: 20px; right: 20px; background: var(--bg-card-solid); border: 1px solid var(--border-color); padding: 16px; border-radius: var(--radius-md); box-shadow: var(--shadow-xl); display: none; align-items: center; gap: 12px; z-index: 2000; animation: toastIn 0.3s forwards; }
+        .toast.show { display: flex; }
+        @keyframes toastIn { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+        @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+        @keyframes modalSlide { from{transform:translateY(30px);} to{transform:translateY(0);} }
+        
+        .sync-bar { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--primary-glow); border-radius: var(--radius-md); margin-bottom: 20px; }
+        .btn-sync { height: 48px; background: var(--gradient-primary); border: none; border-radius: var(--radius-sm); color: white; font-weight: 700; display: flex; justify-content: center; align-items: center; }
+        .btn-sync-mini { height: 36px; padding: 0 16px; border-radius: 20px; font-size: 0.75rem; background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-color); }
+        
+        /* Print Styles unchanged for desktop printing */
+        #printableReceipt{display:none}
+        @media print{body *{visibility:hidden}#printableReceipt,#printableReceipt *{visibility:visible}#printableReceipt{display:block;position:absolute;left:0;top:0;width:100%;padding:40px;background:white!important;color:black!important}.print-header{text-align:center;border-bottom:2px solid #000;padding-bottom:20px;margin-bottom:30px}.print-header h2{font-size:1.6rem;margin-bottom:8px;color:black;font-weight:800}.print-header p{color:#333}.print-meta{display:flex;justify-content:space-between;margin-bottom:24px;color:black}.print-grid{display:grid;grid-template-columns:1fr;gap:24px;margin-bottom:24px}.print-box{border:1px solid #e2e8f0;padding:20px;border-radius:12px}.print-box h4{margin:0 0 16px;border-bottom:1px solid #e2e8f0;padding-bottom:8px;text-transform:uppercase;font-size:0.75rem;color:#94a3b8;font-weight:700}.print-row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.9rem;color:black}.print-total{border-top:2px solid #000;margin-top:12px;padding-top:12px;font-weight:bold;font-size:1.1rem}.compliance{border:1px solid #e2e8f0;padding:16px;margin-bottom:24px;font-size:0.85rem;color:#475569;border-radius:12px}.signatures{display:flex;justify-content:space-between;margin-top:60px}.sig-line{width:40%;border-top:1px solid #000;text-align:center;padding-top:8px;font-weight:600;font-size:0.85rem}}
+    </style>
+</head>
+<body>
+
+<header class="app-header">
+    <div class="logo">
+        <div class="logo-icon">💱</div>
+        <div class="logo-text"><h1>FinCalc Pro</h1></div>
+    </div>
+    <div class="header-actions">
+        <button class="icon-btn" onclick="openApiModal()">🔑</button>
+        <button class="icon-btn" onclick="openSettingsModal()">⚙️</button>
+        <label class="theme-switch"><input type="checkbox" id="themeToggle" onchange="toggleTheme()"><span class="theme-slider"></span></label>
+    </div>
+</header>
+
+<div class="rates-strip">
+    <span class="live-badge" id="liveBadge" style="display:none;">LIVE</span>
+    <div class="rate-row"><span class="currency"><img src="https://flagcdn.com/w20/us.png"> USD</span> <span class="value" id="quick_usd">1.3500</span></div>
+    <div class="rate-row"><span class="currency"><img src="https://flagcdn.com/w20/eu.png"> EUR</span> <span class="value" id="quick_eur">1.4800</span></div>
+    <div class="rate-row"><span class="currency"><img src="https://flagcdn.com/w20/gb.png"> GBP</span> <span class="value" id="quick_gbp">1.7200</span></div>
+    <div class="rate-row"><span class="currency"><img src="https://flagcdn.com/w20/jo.png"> JOD</span> <span class="value" id="quick_jod">1.9100</span></div>
+    <button class="btn-sync-mini" onclick="fetchRates()">🔄 Sync</button>
+</div>
+
+<nav class="mobile-nav">
+    <div class="nav-item active" data-tab="exchange" onclick="switchTab('exchange')"><img src="https://flagcdn.com/w40/ca.png" alt="CAD"> Exchange</div>
+    <div class="nav-item" data-tab="transfer_sy" onclick="switchTab('transfer_sy')"><img src="https://flagcdn.com/w40/sy.png" alt="SY"> Syria</div>
+    <div class="nav-item" data-tab="transfer_jo" onclick="switchTab('transfer_jo')"><img src="https://flagcdn.com/w40/jo.png" alt="JO"> Jordan</div>
+    <div class="nav-item" data-tab="transfer_lb" onclick="switchTab('transfer_lb')"><img src="https://flagcdn.com/w40/lb.png" alt="LB"> Lebanon</div>
+    <div class="nav-item" data-tab="transfer_ps" onclick="switchTab('transfer_ps')"><img src="https://flagcdn.com/w40/ps.png" alt="PS"> Palestine</div>
+    <div class="nav-item" data-tab="transfer_eg" onclick="switchTab('transfer_eg')"><img src="https://flagcdn.com/w40/eg.png" alt="EG"> Egypt</div>
+    <div class="nav-item" data-tab="transfer_iq" onclick="switchTab('transfer_iq')"><img src="https://flagcdn.com/w40/iq.png" alt="IQ"> Iraq</div>
+</nav>
+
+<div class="app-container">
+    <main class="main-content">
+        <div class="page-title">
+            <h2 id="pageTitle">Cash Exchange</h2>
+            <p id="pageSubtitle">Convert currencies at competitive rates</p>
+        </div>
+
+        <div class="calc-container">
+            <div class="calc-card">
+                
+                <div id="tab_exchange" class="tab-content active">
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" id="ex_mode_buy" onclick="setExchangeMode('buy')"><span>📥</span> Customer Buys</button>
+                        <button class="mode-btn" id="ex_mode_sell" onclick="setExchangeMode('sell')"><span>📤</span> Customer Sells</button>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Currency</label>
+                            <div class="currency-input"><img id="flag_ex_currency" src="https://flagcdn.com/w40/us.png">
+                                <select id="ex_currency" onchange="updateFlag('ex_currency');calcExchange()">
+                                    <option value="USD" data-flag="us">USD — US Dollar</option>
+                                    <option value="EUR" data-flag="eu">EUR — Euro</option>
+                                    <option value="GBP" data-flag="gb">GBP — British Pound</option>
+                                    <option value="AED" data-flag="ae">AED — UAE Dirham</option>
+                                    <option value="MXN" data-flag="mx">MXN — Mexican Peso</option>
+                                    <option value="SAR" data-flag="sa">SAR — Saudi Riyal</option>
+                                    <option value="JOD" data-flag="jo">JOD — Jordanian Dinar</option>
+                                    <option value="TRY" data-flag="tr">TRY — Turkish Lira</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group"><label>Amount</label><input type="number" id="ex_amount" placeholder="Enter amount..." inputmode="decimal" oninput="calcExchange()"></div>
+                    </div>
+                </div>
+
+                <div id="tab_transfer_sy" class="tab-content">
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" id="sy_mode_send_usd" onclick="setSyriaMode('send_usd')"><img src="https://flagcdn.com/w20/us.png">Send USD</button>
+                        <button class="mode-btn" id="sy_mode_spend_cad" onclick="setSyriaMode('spend_cad')"><img src="https://flagcdn.com/w20/ca.png">Have CAD</button>
+                        <button class="mode-btn" id="sy_mode_syp_cad" onclick="setSyriaMode('syp_cad')"><span>🇸🇾💵</span>SYP (CAD)</button>
+                        <button class="mode-btn" id="sy_mode_syp_usd" onclick="setSyriaMode('syp_usd')"><span>🇸🇾💲</span>SYP (USD)</button>
+                        <button class="mode-btn" id="sy_mode_receive_syp" onclick="setSyriaMode('receive_syp')"><span>🎯</span>Receive SYP</button>
+                    </div>
+                    
+                    <div id="syria_usd_section">
+                        <div class="form-group"><label id="lbl_sy_amount">Amount to Send (USD)</label><input type="number" id="sy_amount" placeholder="Amount..." inputmode="decimal" oninput="handleSyriaAmountChange()"></div>
+                        <div id="sy_fee_tier_badge" class="fee-tier-badge auto" style="display:none;"><span id="sy_fee_tier_text">🤖 Auto</span></div>
+                        <div class="override-zone">
+                            <div class="form-row">
+                                <div class="form-group"><label>Fee Type</label><select id="sy_fee_type" onchange="markSyriaFeeManual();calcSyriaTransfer()"><option value="fixed_cad">Fixed CAD</option><option value="fixed_usd">Fixed USD</option><option value="percent">% Commission</option></select></div>
+                                <div class="form-group"><label>Fee Value</label><input type="number" id="sy_fee_val" value="20" inputmode="decimal" oninput="markSyriaFeeManual();calcSyriaTransfer()"></div>
+                            </div>
+                            <div class="form-group"><label>Rate (USD → CAD)</label><input type="number" id="sy_rate" step="0.0001" inputmode="decimal" oninput="isSyriaRateManual=true;calcSyriaTransfer()"></div>
+                            <button class="btn-reset" onclick="isSyriaFeeManual=false;isSyriaRateManual=false;handleSyriaAmountChange()">↺ Reset to Standard Rules</button>
+                        </div>
+                    </div>
+                    
+                    <div id="syria_syp_section" style="display:none;">
+                        <div class="syria-section">
+                            <label>Select City</label><div class="city-selector" id="citySelector"></div>
+                            <div class="form-group" id="syp_give_group"><label id="lbl_syp_amount">Amount Customer Gives</label><input type="number" id="syp_customer_amount" placeholder="Amount..." inputmode="decimal" oninput="calcSYPTransfer()"></div>
+                            <div class="form-group" id="syp_receive_group" style="display:none;"><label>Beneficiary Receives (SYP)</label><input type="number" id="syp_target_amount" placeholder="e.g. 1000000" inputmode="decimal" oninput="calcReceiveSYP()"></div>
+                            <div class="form-group" id="syp_pay_currency_group" style="display:none;"><label>Customer Pays In</label><select id="syp_pay_currency" onchange="calcReceiveSYP()"><option value="CAD">🇨🇦 CAD</option><option value="USD">🇺🇸 USD</option></select></div>
+                        </div>
+                        <div class="syp-result-box" id="sypResultBox"><div class="label" id="syp_result_label">Beneficiary Receives</div><div class="amount" id="syp_beneficiary_amount">0 SYP</div><div class="rate-info" id="syp_rate_info">Rate: 0 SYP</div></div>
+                        <div class="syp-result-box" id="sypReverseResultBox" style="display:none;border-color:var(--primary);background:var(--primary-glow);"><div class="label" style="color:var(--primary);">Customer Must Pay</div><div class="amount" id="syp_customer_must_pay">$0.00</div><div class="rate-info" id="syp_reverse_rate_info">Including fees</div></div>
+                        <div class="override-zone">
+                            <div class="form-row">
+                                <div class="form-group"><label>Fee (CAD)</label><input type="number" id="syp_fee" value="10" inputmode="decimal" oninput="calcSYPTransferAny()"></div>
+                                <div class="form-group"><label>Fee Threshold (CAD)</label><input type="number" id="syp_fee_threshold" value="500" inputmode="decimal" oninput="calcSYPTransferAny()"></div>
+                            </div>
+                            <p style="font-size:0.75rem;color:var(--text-muted);">💡 Fee of <span id="fee_display">10</span> applies when amount &lt; <span id="threshold_display">500</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab_transfer_jo" class="tab-content">
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" id="jo_mode_send_usd" onclick="setCountryMode('JO','send_usd')"><span>Send USD</span><img src="https://flagcdn.com/w20/us.png"></button>
+                        <button class="mode-btn" id="jo_mode_spend_cad" onclick="setCountryMode('JO','spend_cad')"><span>Have CAD</span><img src="https://flagcdn.com/w20/ca.png"></button>
+                        <button class="mode-btn" id="jo_mode_send_jod" onclick="setCountryMode('JO','send_jod')"><span>Send JOD</span><img src="https://flagcdn.com/w20/jo.png"></button>
+                    </div>
+                    <div class="form-group"><label id="lbl_jo_amount">Amount to Send (USD)</label><input type="number" id="jo_amount" placeholder="Amount..." inputmode="decimal" oninput="handleCountryAmountChange('JO')"></div>
+                    <div id="jo_fee_tier_badge" class="fee-tier-badge auto" style="display:none;"><span id="jo_fee_tier_text">🤖 Auto</span></div>
+                    <div class="override-zone">
+                        <div class="form-row">
+                            <div class="form-group"><label>Fee Type</label><select id="jo_fee_type" onchange="markCountryFeeManual('JO');calcCountryTransfer('JO')"><option value="fixed_cad">Fixed CAD</option><option value="fixed_usd">Fixed USD</option><option value="percent">% Commission</option></select></div>
+                            <div class="form-group"><label>Fee Value</label><input type="number" id="jo_fee_val" placeholder="0" inputmode="decimal" oninput="markCountryFeeManual('JO');calcCountryTransfer('JO')"></div>
+                        </div>
+                        <div class="form-group"><label>Rate (USD → CAD)</label><input type="number" id="jo_rate" step="0.0001" inputmode="decimal" oninput="markCountryRateManual('JO')"></div>
+                        <div class="form-group"><label>USD → JOD Cross Rate</label><input type="number" id="cross_rate_jod" step="0.0001" inputmode="decimal" value="1.4135" oninput="calcCountryTransfer('JO')"></div>
+                        <button class="btn-reset" onclick="resetCountryDefaults('JO')">↺ Reset Rules</button>
+                    </div>
+                </div>
+
+                <div id="tab_transfer_lb" class="tab-content">
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" id="lb_mode_send_usd" onclick="setCountryMode('LB','send_usd')"><span>Send USD</span><img src="https://flagcdn.com/w20/us.png"></button>
+                        <button class="mode-btn" id="lb_mode_spend_cad" onclick="setCountryMode('LB','spend_cad')"><span>Have CAD</span><img src="https://flagcdn.com/w20/ca.png"></button>
+                    </div>
+                    <div class="form-group"><label id="lbl_lb_amount">Amount to Send (USD)</label><input type="number" id="lb_amount" placeholder="Amount..." inputmode="decimal" oninput="handleCountryAmountChange('LB')"></div>
+                    <div id="lb_fee_tier_badge" class="fee-tier-badge auto" style="display:none;"><span id="lb_fee_tier_text">🤖 Auto</span></div>
+                    <div class="override-zone">
+                        <div class="form-row">
+                            <div class="form-group"><label>Fee Type</label><select id="lb_fee_type" onchange="markCountryFeeManual('LB');calcCountryTransfer('LB')"><option value="fixed_cad">Fixed CAD</option><option value="fixed_usd">Fixed USD</option><option value="percent">% Commission</option></select></div>
+                            <div class="form-group"><label>Fee Value</label><input type="number" id="lb_fee_val" placeholder="0" inputmode="decimal" oninput="markCountryFeeManual('LB');calcCountryTransfer('LB')"></div>
+                        </div>
+                        <div class="form-group"><label>Rate (USD → CAD)</label><input type="number" id="lb_rate" step="0.0001" inputmode="decimal" oninput="markCountryRateManual('LB')"></div>
+                        <button class="btn-reset" onclick="resetCountryDefaults('LB')">↺ Reset Rules</button>
+                    </div>
+                </div>
+
+                <div id="tab_transfer_ps" class="tab-content">
+                    <div class="country-section">
+                        <label style="color:var(--info);">Select Region</label>
+                        <div class="ps-city-selector" id="psCitySelector">
+                            <div class="city-btn active" onclick="selectPSCity('gaza',this)"><div class="city-name">Gaza</div></div>
+                            <div class="city-btn" onclick="selectPSCity('westbank',this)"><div class="city-name">West Bank</div></div>
+                        </div>
+                    </div>
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" id="ps_mode_send_usd" onclick="setCountryMode('PS','send_usd')"><span>Send USD</span><img src="https://flagcdn.com/w20/us.png"></button>
+                        <button class="mode-btn" id="ps_mode_spend_cad" onclick="setCountryMode('PS','spend_cad')"><span>Have CAD</span><img src="https://flagcdn.com/w20/ca.png"></button>
+                    </div>
+                    <div class="form-group"><label id="lbl_ps_amount">Amount to Send (USD)</label><input type="number" id="ps_amount" placeholder="Amount..." inputmode="decimal" oninput="handleCountryAmountChange('PS')"></div>
+                    <div id="ps_fee_tier_badge" class="fee-tier-badge auto" style="display:none;"><span id="ps_fee_tier_text">🤖 Auto</span></div>
+                    <div class="override-zone">
+                        <div class="form-row">
+                            <div class="form-group"><label>Fee Type</label><select id="ps_fee_type" onchange="markCountryFeeManual('PS');calcCountryTransfer('PS')"><option value="fixed_cad">Fixed CAD</option><option value="fixed_usd">Fixed USD</option><option value="percent">% Commission</option></select></div>
+                            <div class="form-group"><label>Fee Value</label><input type="number" id="ps_fee_val" placeholder="0" inputmode="decimal" oninput="markCountryFeeManual('PS');calcCountryTransfer('PS')"></div>
+                        </div>
+                        <div class="form-group"><label>Rate (USD → CAD)</label><input type="number" id="ps_rate" step="0.0001" inputmode="decimal" oninput="markCountryRateManual('PS')"></div>
+                        <button class="btn-reset" onclick="resetCountryDefaults('PS')">↺ Reset Rules</button>
+                    </div>
+                </div>
+
+                <div id="tab_transfer_eg" class="tab-content">
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" id="eg_mode_send_usd" onclick="setCountryMode('EG','send_usd')"><span>Send USD</span><img src="https://flagcdn.com/w20/us.png"></button>
+                        <button class="mode-btn" id="eg_mode_spend_cad" onclick="setCountryMode('EG','spend_cad')"><span>Have CAD</span><img src="https://flagcdn.com/w20/ca.png"></button>
+                    </div>
+                    <div class="form-group"><label id="lbl_eg_amount">Amount to Send (USD)</label><input type="number" id="eg_amount" placeholder="Amount..." inputmode="decimal" oninput="handleCountryAmountChange('EG')"></div>
+                    <div id="eg_fee_tier_badge" class="fee-tier-badge auto" style="display:none;"><span id="eg_fee_tier_text">🤖 Auto</span></div>
+                    <div class="override-zone">
+                        <div class="form-row">
+                            <div class="form-group"><label>Fee Type</label><select id="eg_fee_type" onchange="markCountryFeeManual('EG');calcCountryTransfer('EG')"><option value="fixed_cad">Fixed CAD</option><option value="fixed_usd">Fixed USD</option><option value="percent">% Commission</option></select></div>
+                            <div class="form-group"><label>Fee Value</label><input type="number" id="eg_fee_val" placeholder="0" inputmode="decimal" oninput="markCountryFeeManual('EG');calcCountryTransfer('EG')"></div>
+                        </div>
+                        <div class="form-group"><label>Rate (USD → CAD)</label><input type="number" id="eg_rate" step="0.0001" inputmode="decimal" oninput="markCountryRateManual('EG')"></div>
+                        <button class="btn-reset" onclick="resetCountryDefaults('EG')">↺ Reset Rules</button>
+                    </div>
+                </div>
+
+                <div id="tab_transfer_iq" class="tab-content">
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" id="iq_mode_send_usd" onclick="setCountryMode('IQ','send_usd')"><span>Send USD</span><img src="https://flagcdn.com/w20/us.png"></button>
+                        <button class="mode-btn" id="iq_mode_spend_cad" onclick="setCountryMode('IQ','spend_cad')"><span>Have CAD</span><img src="https://flagcdn.com/w20/ca.png"></button>
+                    </div>
+                    <div class="form-group"><label id="lbl_iq_amount">Amount to Send (USD)</label><input type="number" id="iq_amount" placeholder="Amount..." inputmode="decimal" oninput="handleCountryAmountChange('IQ')"></div>
+                    <div id="iq_fee_tier_badge" class="fee-tier-badge auto" style="display:none;"><span id="iq_fee_tier_text">🤖 Auto</span></div>
+                    <div class="override-zone">
+                        <div class="form-row">
+                            <div class="form-group"><label>Fee Type</label><select id="iq_fee_type" onchange="markCountryFeeManual('IQ');calcCountryTransfer('IQ')"><option value="fixed_cad">Fixed CAD</option><option value="fixed_usd">Fixed USD</option><option value="percent">% Commission</option></select></div>
+                            <div class="form-group"><label>Fee Value</label><input type="number" id="iq_fee_val" placeholder="0" inputmode="decimal" oninput="markCountryFeeManual('IQ');calcCountryTransfer('IQ')"></div>
+                        </div>
+                        <div class="form-group"><label>Rate (USD → CAD)</label><input type="number" id="iq_rate" step="0.0001" inputmode="decimal" oninput="markCountryRateManual('IQ')"></div>
+                        <button class="btn-reset" onclick="resetCountryDefaults('IQ')">↺ Reset Rules</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-card">
+                <h3>📊 Summary</h3>
+                <div id="exchange_results">
+                    <div class="result-item"><span class="label">Spot Rate</span><span class="value" id="ex_res_spot">—</span></div>
+                    <div class="result-item"><span class="label">Margin</span><span class="value" id="ex_res_margin">—</span></div>
+                    <div class="result-divider"></div>
+                    <div class="result-item highlight"><span class="label">Client Rate</span><span class="value" id="ex_res_rate">—</span></div>
+                </div>
+                
+                <div id="transfer_results" style="display:none;">
+                    <div class="result-item"><span class="label">Base Amount</span><span class="value" id="tr_res_base">—</span></div>
+                    <div class="result-item"><span class="label">Fee</span><span class="value" id="tr_res_fee_display">—</span></div>
+                    <div class="result-item"><span class="label">Rate Used</span><span class="value" id="tr_res_rate_display">—</span></div>
+                    <div class="result-divider"></div>
+                    <div class="result-item"><span class="label">USD Subtotal</span><span class="value" id="tr_res_sub_usd">—</span></div>
+                    <div class="jod-box" id="res_jod_final_box"><div class="label">Beneficiary Gets (JOD)</div><div class="amount" id="res_jod_final">JOD 0.00</div></div>
+                    <div class="result-item" id="res_ps_city_row" style="display:none;"><span class="label">Region</span><span class="value" id="res_ps_city">—</span></div>
+                    <div class="result-item"><span class="label">CAD Value</span><span class="value" id="tr_res_cad_equiv">—</span></div>
+                    <div class="result-item"><span class="label">CAD Fees</span><span class="value" id="tr_res_cad_fees">—</span></div>
+                </div>
+                
+                <div id="syria_results" style="display:none;">
+                    <div class="result-item"><span class="label">Base Amount</span><span class="value" id="sy_res_base">—</span></div>
+                    <div class="result-item"><span class="label">Fee</span><span class="value" id="sy_res_fee">—</span></div>
+                    <div class="result-item"><span class="label">Rate Used</span><span class="value" id="sy_res_rate">—</span></div>
+                    <div class="result-divider"></div>
+                    <div id="syp_result_row" style="display:none;"><div class="result-item syria-highlight"><span class="label">Receives (SYP)</span><span class="value" id="sy_res_syp">0 SYP</span></div><div class="result-item"><span class="label">City</span><span class="value" id="sy_res_city">—</span></div></div>
+                    <div class="result-item"><span class="label">CAD Value</span><span class="value" id="sy_res_cad">—</span></div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+</div>
+
+<div class="bottom-action-bar" id="resultTotal">
+    <div class="bottom-total-row">
+        <div class="label" id="lbl_total">Total Amount</div>
+        <div class="amount" id="final_total">$0.00 CAD</div>
+    </div>
+    <button class="btn-receipt" onclick="openReceiptModal()">📝 Create Receipt</button>
+</div>
+
+<div class="modal-overlay" id="apiModal">
+    <div class="modal-container">
+        <div class="modal-header"><h3>🔑 API Setup</h3><button class="modal-close" onclick="closeApiModal()">×</button></div>
+        <div class="modal-body">
+            <div class="api-source-selector">
+                <div class="api-source-btn" id="src_free" onclick="selectSource('free')"><div class="source-title">🆓 Free API</div></div>
+                <div class="api-source-btn active" id="src_google" onclick="selectSource('google')"><div class="source-title">📊 Google Sheets</div></div>
+                <div class="api-source-btn" id="src_api_key" onclick="selectSource('api_key')"><div class="source-title">🔐 Custom API Key</div></div>
+            </div>
+            
+            <div id="setup_google" style="margin-top:20px;">
+                <label>Google Script URL</label>
+                <input type="url" id="google_script_url" placeholder="https://script.google.com/.../exec" style="margin-bottom:10px;">
+                <button class="btn-reset" onclick="saveGoogleUrl()" style="background:var(--primary-glow);color:var(--primary);border-color:var(--primary);">Save & Test</button>
+                <div class="toast" id="google_status" style="position:static; margin-top:10px; display:none;"></div>
+            </div>
+            
+            <div id="setup_free" style="display:none; margin-top:20px;"><p>Ready to use.</p></div>
+            
+            <div id="setup_api_key" style="display:none; margin-top:20px;">
+                <div class="form-group"><label>Provider</label><select id="api_provider"><option value="exchangerate">ExchangeRate-API</option><option value="openexchange">Open Exchange Rates</option><option value="currencylayer">CurrencyLayer</option></select></div>
+                <div class="form-group"><label>API Key</label><input type="text" id="custom_api_key" placeholder="Enter key..."></div>
+                <button class="btn-reset" onclick="saveCustomKey()" style="background:var(--primary-glow);color:var(--primary);border-color:var(--primary);">Save & Test</button>
+                <div class="toast" id="custom_status" style="position:static; margin-top:10px; display:none;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="settingsModal">
+    <div class="modal-container">
+        <div class="modal-header"><h3>⚙️ Settings</h3><button class="modal-close" onclick="closeSettingsModal()">×</button></div>
+        <div class="modal-body" style="padding: 0;">
+            <div style="padding: 16px;">
+                <div class="modal-tabs" id="settingsTabsContainer">
+                    <button class="modal-tab active" onclick="switchSettingsTab('rates',this)">💱 Exchange Rates</button>
+                    <button class="modal-tab" onclick="switchSettingsTab('rules',this)">📋 Fee Rules</button>
+                    <button class="modal-tab" onclick="switchSettingsTab('syria',this)">🇸🇾 Syria Cities</button>
+                    <button class="modal-tab" onclick="switchSettingsTab('palestine',this)">🇵🇸 Palestine Rules</button>
+                </div>
+                
+                <div class="settings-section active" id="settings_rates">
+                    <div class="sync-bar">
+                        <div style="display:flex; justify-content:space-between; font-size:0.8rem;">
+                            <span id="currentSourceName">🆓 Free API</span>
+                            <span id="lastUpdated" style="color:var(--text-muted)">Never</span>
+                        </div>
+                        <button class="btn-sync" onclick="fetchRates()" id="btnSync">🔄 Fetch Live Rates</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="rate-table">
+                            <thead><tr><th>Currency</th><th>Spot Rate</th><th>Buy Marg</th><th>Sell Marg</th></tr></thead>
+                            <tbody>
+                                <tr><td><div class="currency-cell"><img src="https://flagcdn.com/w20/us.png"><span>USD</span></div></td><td><input type="number" id="spot_usd" step="0.0001" value="1.3500" oninput="recalcAll()"></td><td><input type="number" id="margin_usd_buy" step="0.001" value="0.02" oninput="recalcAll()"></td><td><input type="number" id="margin_usd_sell" step="0.001" value="0.02" oninput="recalcAll()"></td></tr>
+                                <tr><td><div class="currency-cell"><img src="https://flagcdn.com/w20/eu.png"><span>EUR</span></div></td><td><input type="number" id="spot_eur" step="0.0001" value="1.4800" oninput="recalcAll()"></td><td><input type="number" id="margin_eur_buy" step="0.1" value="2.5" oninput="recalcAll()"></td><td><input type="number" id="margin_eur_sell" step="0.1" value="2.5" oninput="recalcAll()"></td></tr>
+                                <tr><td><div class="currency-cell"><img src="https://flagcdn.com/w20/gb.png"><span>GBP</span></div></td><td><input type="number" id="spot_gbp" step="0.0001" value="1.7200" oninput="recalcAll()"></td><td><input type="number" id="margin_gbp_buy" step="0.1" value="2.0" oninput="recalcAll()"></td><td><input type="number" id="margin_gbp_sell" step="0.1" value="2.0" oninput="recalcAll()"></td></tr>
+                                <tr><td><div class="currency-cell"><img src="https://flagcdn.com/w20/ae.png"><span>AED</span></div></td><td><input type="number" id="spot_aed" step="0.0001" value="0.3680" oninput="recalcAll()"></td><td><input type="number" id="margin_aed_buy" step="0.1" value="3.0" oninput="recalcAll()"></td><td><input type="number" id="margin_aed_sell" step="0.1" value="3.0" oninput="recalcAll()"></td></tr>
+                                <tr><td><div class="currency-cell"><img src="https://flagcdn.com/w20/jo.png"><span>JOD</span></div></td><td><input type="number" id="spot_jod" step="0.0001" value="1.9100" oninput="recalcAll()"></td><td><input type="number" id="margin_jod_buy" step="0.1" value="3.0" oninput="recalcAll()"></td><td><input type="number" id="margin_jod_sell" step="0.1" value="3.0" oninput="recalcAll()"></td></tr>
+                                <tr><td><div class="currency-cell"><img src="https://flagcdn.com/w20/mx.png"><span>MXN</span></div></td><td><input type="number" id="spot_mxn" step="0.0001" value="0.0780" oninput="recalcAll()"></td><td><input type="number" id="margin_mxn_buy" step="0.1" value="4.0" oninput="recalcAll()"></td><td><input type="number" id="margin_mxn_sell" step="0.1" value="4.0" oninput="recalcAll()"></td></tr>
+                                <tr><td><div class="currency-cell"><img src="https://flagcdn.com/w20/tr.png"><span>TRY</span></div></td><td><input type="number" id="spot_try" step="0.0001" value="0.0420" oninput="recalcAll()"></td><td><input type="number" id="margin_try_buy" step="0.1" value="5.0" oninput="recalcAll()"></td><td><input type="number" id="margin_try_sell" step="0.1" value="5.0" oninput="recalcAll()"></td></tr>
+                                <tr><td><div class="currency-cell"><img src="https://flagcdn.com/w20/sa.png"><span>SAR</span></div></td><td><input type="number" id="spot_sar" step="0.0001" value="0.3600" oninput="recalcAll()"></td><td><input type="number" id="margin_sar_buy" step="0.1" value="3.0" oninput="recalcAll()"></td><td><input type="number" id="margin_sar_sell" step="0.1" value="3.0" oninput="recalcAll()"></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="settings-section" id="settings_rules">
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:16px;">Tiers matched top-down by <strong>USD amount</strong>. 999999 = unlimited.</p>
+                    <div id="rulesContainer"></div>
+                </div>
+                
+                <div class="settings-section" id="settings_syria">
+                    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:16px;">Configure CAD/SYP and USD/SYP rates for each city.</p>
+                    <div id="syriaRatesGrid" style="display:flex; flex-direction:column; gap:16px;"></div>
+                </div>
+                
+                <div class="settings-section" id="settings_palestine">
+                    <div id="palestineRulesContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay receipt-modal" id="receiptModal">
+    <div class="modal-container">
+        <div class="modal-header"><h3>📋 Receipt & KYC</h3><button class="modal-close" onclick="closeReceiptModal()">×</button></div>
+        <div class="modal-body">
+            <h4 style="margin-bottom:10px; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">👤 Client</h4>
+            <div class="form-group"><label>Full Name</label><input type="text" id="kyc_name"></div>
+            <div class="form-group"><label>Address</label><input type="text" id="kyc_address"></div>
+            <div class="form-row"><div class="form-group"><label>DOB</label><input type="date" id="kyc_dob"></div><div class="form-group"><label>Occupation</label><input type="text" id="kyc_occupation"></div></div>
+            
+            <h4 style="margin:20px 0 10px; border-bottom:1px solid var(--border-subtle); padding-bottom:8px;">🪪 ID</h4>
+            <div class="form-group"><label>ID Type</label><select id="kyc_id_type"><option>Driver's License</option><option>Passport</option><option>PR Card</option></select></div>
+            <div class="form-group"><label>ID Number</label><input type="text" id="kyc_id_num"></div>
+            
+            <div style="margin-top:20px; display:flex; align-items:center; gap:10px;"><input type="checkbox" id="kyc_third_party" style="width:20px; height:20px;"><label for="kyc_third_party" style="margin:0; text-transform:none;">Third Party transaction</label></div>
+        </div>
+        <div class="modal-footer"><button class="btn-print" onclick="printReceipt()">🖨️ Print Receipt</button></div>
+    </div>
+</div>
+
+<div id="printableReceipt">
+    <div class="print-header"><h2>CURRENCY EXCHANGE & TRANSFER INC.</h2><p>123 Business Street, Toronto, ON M5V 1A1</p><p><strong>MSB Registration: M12345678</strong></p></div>
+    <div class="print-meta"><div><strong>Date:</strong> <span id="p_date"></span></div><div><strong>Ref:</strong> <span id="p_ref"></span></div></div>
+    <div class="print-grid"><div class="print-box"><h4>Client</h4><div class="print-row"><span>Name:</span><span id="p_name"></span></div><div class="print-row"><span>Address:</span><span id="p_address"></span></div><div class="print-row"><span>ID:</span><span id="p_id_num"></span></div></div><div class="print-box"><h4>Transaction</h4><div class="print-row"><span>Service:</span><span id="p_service"></span></div><div class="print-row"><span>Amount:</span><span id="p_amount"></span></div><div class="print-row" id="p_syp_row" style="display:none;"><span>Beneficiary Gets:</span><span id="p_syp_amt"></span></div><div class="print-row" id="p_city_row" style="display:none;"><span>City/Region:</span><span id="p_city"></span></div><div class="print-row"><span>Rate:</span><span id="p_rate"></span></div><div class="print-row"><span>Fee:</span><span id="p_fee"></span></div><div class="print-total"><div class="print-row"><span>TOTAL:</span><span id="p_total"></span></div></div></div></div>
+    <div class="compliance"><strong>Compliance:</strong> Per FINTRAC regulations.</div>
+    <div class="signatures"><div class="sig-line">Client Signature</div><div class="sig-line">Agent Signature</div></div>
+</div>
+
+<div class="toast" id="toast"><div class="icon" style="font-size: 1.5rem;">✓</div><span class="message" id="toastMessage">Success!</span></div>
+
+<script>
+// Empty function to prevent errors from any legacy click handlers I might have missed
+function toggleSidebar() {} 
+
+// ========== CONFIG ==========
+const CURRENCIES = ['USD','EUR','GBP','AED','JOD','MXN','TRY','SAR'];
+const FREE_API = 'https://api.exchangerate-api.com/v4/latest/CAD';
+const API_PROVIDERS = {
+    exchangerate: { name: 'ExchangeRate-API', urlTemplate: 'https://v6.exchangerate-api.com/v6/{KEY}/latest/CAD' },
+    openexchange: { name: 'Open Exchange Rates', urlTemplate: 'https://openexchangerates.org/api/latest.json?app_id={KEY}&base=USD' },
+    currencylayer: { name: 'CurrencyLayer', urlTemplate: 'https://api.currencylayer.com/live?access_key={KEY}&source=CAD' }
+};
+
+const COUNTRY_META = {
+    SY: { name: 'Syria', flag: 'sy' },
+    JO: { name: 'Jordan', flag: 'jo', hasJOD: true },
+    LB: { name: 'Lebanon', flag: 'lb' },
+    PS: { name: 'Palestine', flag: 'ps', hasCities: true },
+    EG: { name: 'Egypt', flag: 'eg' },
+    IQ: { name: 'Iraq', flag: 'iq' }
+};
+
+let transferRules = {
+    SY:         [{ maxUSD: 500, type: 'fixed_cad', val: 20 }, { maxUSD: 999999, type: 'percent', val: 3 }],
+    JO:         [{ maxUSD: 1000, type: 'fixed_usd', val: 20 }, { maxUSD: 999999, type: 'percent', val: 2.5 }],
+    LB:         [{ maxUSD: 1000, type: 'fixed_cad', val: 15 }, { maxUSD: 999999, type: 'percent', val: 2 }],
+    PS_gaza:    [{ maxUSD: 500, type: 'fixed_cad', val: 15 }, { maxUSD: 999999, type: 'percent', val: 2.5 }],
+    PS_westbank:[{ maxUSD: 500, type: 'fixed_cad', val: 15 }, { maxUSD: 999999, type: 'percent', val: 2.5 }],
+    EG:         [{ maxUSD: 999999, type: 'fixed_cad', val: 25 }],
+    IQ:         [{ maxUSD: 999999, type: 'percent', val: 4 }]
+};
+
+let syriaCities = {
+    damascus: { name: 'Damascus', cadRate: 7650, usdRate: 11200 },
+    aleppo:   { name: 'Aleppo',   cadRate: 7650, usdRate: 11200 },
+    homs:     { name: 'Homs',     cadRate: 7600, usdRate: 11100 },
+    hama:     { name: 'Hama',     cadRate: 7600, usdRate: 11100 },
+    latakia:  { name: 'Latakia',  cadRate: 7650, usdRate: 11200 },
+    idlib:    { name: 'Idlib',    cadRate: 7600, usdRate: 11100 }
+};
+
+// State
+let currentTab = 'exchange', exchangeMode = 'buy', syriaMode = 'send_usd', selectedCity = 'damascus';
+let selectedPSCity = 'gaza';
+let countryModes  = { JO:'send_usd', LB:'send_usd', PS:'send_usd', EG:'send_usd', IQ:'send_usd' };
+let countryRateManual = { JO:false, LB:false, PS:false, EG:false, IQ:false };
+let countryFeeManual  = { JO:false, LB:false, PS:false, EG:false, IQ:false };
+let isSyriaFeeManual = false, isSyriaRateManual = false;
+let activeSource = localStorage.getItem('apiSource') || 'free';
+
+const fmt    = (v,c) => v.toLocaleString('en-CA',{style:'currency',currency:c,minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtNum = (v)   => v.toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtSYP = (v)   => Math.round(v).toLocaleString('en-US')+' SYP';
+
+function getClientRate() {
+    const s = parseFloat(document.getElementById('spot_usd').value) || 0;
+    const b = parseFloat(document.getElementById('margin_usd_buy').value) || 0;
+    return s + b;
+}
+
+function ensureRate(fieldId) {
+    const el = document.getElementById(fieldId);
+    const v = parseFloat(el.value);
+    if (!v || v <= 0) { el.value = getClientRate().toFixed(4); }
+    return parseFloat(el.value);
+}
+
+function findMatchingRule(ruleKey, amountUSD) {
+    const rules = transferRules[ruleKey] || [];
+    for (const r of rules) { if (amountUSD <= r.maxUSD) return r; }
+    return rules.length > 0 ? rules[rules.length - 1] : { maxUSD: 999999, type: 'percent', val: 0 };
+}
+
+function describeTier(rule) {
+    if (rule.type === 'percent') return `${rule.val}% Commission`;
+    if (rule.type === 'fixed_usd') return `Fixed $${rule.val} USD`;
+    return `Fixed $${rule.val} CAD`;
+}
+
+function inputToUSD(inputAmount, mode, rateCADperUSD, crossJOD) {
+    if (mode === 'send_usd')  return inputAmount;
+    if (mode === 'spend_cad') return rateCADperUSD > 0 ? inputAmount / rateCADperUSD : 0;
+    if (mode === 'send_jod')  return inputAmount * (crossJOD || 1.4135);
+    return inputAmount;
+}
+
+function applyAutoFee(cc, amountUSD) {
+    const lower = cc.toLowerCase();
+    const badge     = document.getElementById(lower + '_fee_tier_badge');
+    const badgeText = document.getElementById(lower + '_fee_tier_text');
+    const feeTypeEl = document.getElementById(lower + '_fee_type');
+    const feeValEl  = document.getElementById(lower + '_fee_val');
+    const isManual  = (cc === 'SY') ? isSyriaFeeManual : countryFeeManual[cc];
+
+    if (!badge) return;
+    if (amountUSD <= 0) { badge.style.display = 'none'; return; }
+    badge.style.display = 'inline-flex';
+
+    const ruleKey = (cc === 'PS') ? `PS_${selectedPSCity}` : cc;
+    const rule = findMatchingRule(ruleKey, amountUSD);
+    const tierDesc = describeTier(rule);
+
+    if (!isManual) {
+        feeTypeEl.value = rule.type;
+        feeValEl.value  = rule.val;
+        badge.className  = 'fee-tier-badge auto';
+        badgeText.textContent = `🤖 Auto: ≤$${rule.maxUSD.toLocaleString()} USD → ${tierDesc}`;
+    } else {
+        badge.className = 'fee-tier-badge manual';
+        badgeText.textContent = `✏️ Manual — Auto would be: ≤$${rule.maxUSD.toLocaleString()} USD → ${tierDesc}`;
+    }
+}
+
+function init() {
+    initTheme(); loadSavedData(); renderCitySelector(); renderSyriaRatesGrid();
+    renderRulesConfig(); renderPalestineRulesConfig();
+    initApiSource(); recalcAll(); switchTab('exchange');
+}
+
+function initTheme() {
+    const s = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', s);
+    document.getElementById('themeToggle').checked = s === 'light';
+}
+function toggleTheme() {
+    const l = document.getElementById('themeToggle').checked;
+    document.documentElement.setAttribute('data-theme', l?'light':'dark');
+    localStorage.setItem('theme', l?'light':'dark');
+}
+
+function loadSavedData() {
+    const sr = localStorage.getItem('savedRates');
+    if (sr) Object.entries(JSON.parse(sr)).forEach(([c,v])=>{const el=document.getElementById('spot_'+c.toLowerCase());if(el)el.value=v;});
+    const tr = localStorage.getItem('transferRules');
+    if (tr) { try { transferRules = JSON.parse(tr); } catch(e){} }
+    const sc = localStorage.getItem('syriaCities');
+    if (sc) { try { syriaCities = JSON.parse(sc); } catch(e){} }
+}
+
+function saveRules() { localStorage.setItem('transferRules', JSON.stringify(transferRules)); }
+function saveRates() { const r={}; CURRENCIES.forEach(c=>{const el=document.getElementById('spot_'+c.toLowerCase());if(el)r[c]=el.value;}); localStorage.setItem('savedRates',JSON.stringify(r)); }
+
+function initApiSource() {
+    const url = localStorage.getItem('googleScriptUrl');
+    const key = localStorage.getItem('customApiKey');
+    if (url) document.getElementById('google_script_url').value = url;
+    if (key) document.getElementById('custom_api_key').value = key;
+    selectSource(activeSource); updateSourceDisplay();
+}
+
+function renderCitySelector() {
+    document.getElementById('citySelector').innerHTML = Object.entries(syriaCities).map(([k,v]) =>
+        `<div class="city-btn ${k===selectedCity?'active':''}" onclick="selectCity('${k}',this)"><div class="city-name">${v.name}</div><div class="city-rate">${syriaMode==='syp_usd'?v.usdRate:v.cadRate} SYP</div></div>`
+    ).join('');
+}
+function renderSyriaRatesGrid() {
+    document.getElementById('syriaRatesGrid').innerHTML = Object.entries(syriaCities).map(([k,v]) =>
+        `<div style="background:var(--bg-input); padding:16px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+            <h4 style="margin-bottom:12px; font-size:0.9rem;">📍 ${v.name}</h4>
+            <div style="display:flex; gap:10px;">
+                <div style="flex:1"><label>CAD/SYP</label><input type="number" value="${v.cadRate}" oninput="updateCityRate('${k}','cad',this.value)"></div>
+                <div style="flex:1"><label>USD/SYP</label><input type="number" value="${v.usdRate}" oninput="updateCityRate('${k}','usd',this.value)"></div>
+            </div>
+        </div>`
+    ).join('');
+}
+function updateCityRate(c,t,v) {
+    syriaCities[c][t==='cad'?'cadRate':'usdRate'] = parseFloat(v)||0;
+    localStorage.setItem('syriaCities', JSON.stringify(syriaCities));
+    renderCitySelector(); calcSYPTransferAny();
+}
+function selectCity(c,el) {
+    selectedCity = c;
+    document.querySelectorAll('#citySelector .city-btn').forEach(b=>b.classList.remove('active'));
+    if(el)el.classList.add('active');
+    calcSYPTransferAny();
+}
+function selectPSCity(city,el) {
+    selectedPSCity = city;
+    document.querySelectorAll('#psCitySelector .city-btn').forEach(b=>b.classList.remove('active'));
+    if(el) el.classList.add('active');
+    countryFeeManual['PS'] = false;
+    handleCountryAmountChange('PS');
+}
+
+function renderRulesConfig() {
+    const countries = ['SY','JO','LB','EG','IQ'];
+    document.getElementById('rulesContainer').innerHTML = countries.map(cc => {
+        const meta = COUNTRY_META[cc];
+        const rules = transferRules[cc] || [];
+        return `<div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
+            <h4 style="margin-bottom:12px; display:flex; align-items:center; gap:8px;"><img src="https://flagcdn.com/w20/${meta.flag}.png"> ${meta.name} Rules</h4>
+            <div id="rules_tiers_${cc}">${renderTiers(cc, rules)}</div>
+            <button class="btn-reset" onclick="addTier('${cc}')">+ Add Tier</button>
+        </div>`;
+    }).join('');
+}
+function renderPalestineRulesConfig() {
+    const regions = [{ key:'PS_gaza', name:'Gaza Strip' }, { key:'PS_westbank', name:'West Bank' }];
+    document.getElementById('palestineRulesContainer').innerHTML = regions.map(r => {
+        const rules = transferRules[r.key] || [];
+        return `<div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
+            <h4 style="margin-bottom:12px;">🇵🇸 ${r.name}</h4>
+            <div id="rules_tiers_${r.key}">${renderTiers(r.key, rules)}</div>
+            <button class="btn-reset" onclick="addTier('${r.key}')">+ Add Tier</button>
+        </div>`;
+    }).join('');
+}
+function renderTiers(ruleKey, rules) {
+    return rules.map((r,i) => `<div style="background:var(--bg-input); padding:12px; border-radius:var(--radius-sm); margin-bottom:8px;">
+        <div style="font-weight:bold; font-size:0.8rem; margin-bottom:8px;">Tier ${i+1}</div>
+        <div class="form-row" style="margin-bottom:0;">
+            <div class="form-group"><label>Max USD</label><input type="number" value="${r.maxUSD}" oninput="updateTier('${ruleKey}',${i},'maxUSD',this.value)"></div>
+            <div class="form-group"><label>Type</label><select onchange="updateTier('${ruleKey}',${i},'type',this.value)"><option value="fixed_cad" ${r.type==='fixed_cad'?'selected':''}>Fixed CAD</option><option value="fixed_usd" ${r.type==='fixed_usd'?'selected':''}>Fixed USD</option><option value="percent" ${r.type==='percent'?'selected':''}>% Comm</option></select></div>
+            <div class="form-group"><label>Value</label><input type="number" step="0.1" value="${r.val}" oninput="updateTier('${ruleKey}',${i},'val',this.value)"></div>
+        </div>
+        <button onclick="removeTier('${ruleKey}',${i})" style="width:100%; padding:8px; background:var(--danger-bg); color:var(--danger); border:1px solid var(--danger-border); border-radius:6px; margin-top:8px;" ${rules.length<=1?'disabled':''}>Remove</button>
+    </div>`).join('');
+}
+function updateTier(rk,idx,field,value) {
+    if(!transferRules[rk]) return;
+    transferRules[rk][idx][field] = field==='type' ? value : (parseFloat(value)||0);
+    saveRules();
+}
+function addTier(rk) {
+    if(!transferRules[rk]) transferRules[rk]=[];
+    transferRules[rk].push({maxUSD:999999,type:'fixed_cad',val:0});
+    saveRules();
+    const c = document.getElementById('rules_tiers_'+rk);
+    if(c) c.innerHTML = renderTiers(rk, transferRules[rk]);
+}
+function removeTier(rk,idx) {
+    if(!transferRules[rk]||transferRules[rk].length<=1) return;
+    transferRules[rk].splice(idx,1);
+    saveRules();
+    const c = document.getElementById('rules_tiers_'+rk);
+    if(c) c.innerHTML = renderTiers(rk, transferRules[rk]);
+}
+
+function switchTab(t) {
+    currentTab = t;
+
+    document.querySelectorAll('.mobile-nav .nav-item').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-tab') === t);
+        if (el.classList.contains('active')) el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
+
+    const titles = {
+        exchange:     ['Cash Exchange',       'Convert currencies at competitive rates'],
+        transfer_sy:  ['Transfer to Syria',   'Send money to Syria'],
+        transfer_jo:  ['Transfer to Jordan',  'Send money to Jordan'],
+        transfer_lb:  ['Transfer to Lebanon', 'Send money to Lebanon'],
+        transfer_ps:  ['Transfer to Palestine','Send money to Palestine'],
+        transfer_eg:  ['Transfer to Egypt',   'Send money to Egypt'],
+        transfer_iq:  ['Transfer to Iraq',    'Send money to Iraq']
+    };
+    document.getElementById('pageTitle').textContent    = (titles[t]||titles.exchange)[0];
+    document.getElementById('pageSubtitle').textContent = (titles[t]||titles.exchange)[1];
+
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab_'+t).classList.add('active');
+
+    ['exchange_results','transfer_results','syria_results'].forEach(id => document.getElementById(id).style.display='none');
+    document.getElementById('res_jod_final_box').style.display = 'none';
+    document.getElementById('res_ps_city_row').style.display   = 'none';
+    document.getElementById('resultTotal').classList.remove('syria-mode');
+
+    if (t === 'exchange') {
+        document.getElementById('exchange_results').style.display = 'block';
+        document.getElementById('lbl_total').textContent = 'Total CAD';
+        calcExchange();
+    } else if (t === 'transfer_sy') {
+        document.getElementById('syria_results').style.display = 'block';
+        setSyriaMode(syriaMode);
+    } else if (t === 'transfer_jo') {
+        document.getElementById('transfer_results').style.display = 'block';
+        document.getElementById('res_jod_final_box').style.display = 'block';
+        handleCountryAmountChange('JO');
+    } else if (t === 'transfer_ps') {
+        document.getElementById('transfer_results').style.display = 'block';
+        document.getElementById('res_ps_city_row').style.display = 'flex';
+        document.getElementById('res_ps_city').textContent = selectedPSCity==='gaza'?'Gaza':'West Bank';
+        handleCountryAmountChange('PS');
+    } else {
+        const cc = t.replace('transfer_','').toUpperCase();
+        document.getElementById('transfer_results').style.display = 'block';
+        handleCountryAmountChange(cc);
+    }
+}
+
+function openSettingsModal()  { document.getElementById('settingsModal').classList.add('active'); renderRulesConfig(); renderPalestineRulesConfig(); }
+function closeSettingsModal() { document.getElementById('settingsModal').classList.remove('active'); }
+function switchSettingsTab(tab,btn) {
+    document.querySelectorAll('#settingsTabsContainer .modal-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.settings-section').forEach(s=>s.classList.remove('active'));
+    if(btn) { btn.classList.add('active'); btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }
+    document.getElementById('settings_'+tab).classList.add('active');
+}
+function openReceiptModal() { document.getElementById('receiptModal').classList.add('active'); }
+function closeReceiptModal(){ document.getElementById('receiptModal').classList.remove('active'); }
+function openApiModal()     { document.getElementById('apiModal').classList.add('active'); }
+function closeApiModal()    { document.getElementById('apiModal').classList.remove('active'); }
+function showToast(msg,type='success') { const t=document.getElementById('toast');t.className=`toast ${type} show`;document.getElementById('toastMessage').textContent=msg;setTimeout(()=>t.classList.remove('show'),3000); }
+function updateFlag(id) { const sel=document.getElementById(id),opt=sel.options[sel.selectedIndex],flag=opt.getAttribute('data-flag'),img=document.getElementById('flag_'+id);if(img&&flag)img.src=`https://flagcdn.com/w40/${flag}.png`; }
+
+function setExchangeMode(m) {
+    exchangeMode = m;
+    document.getElementById('ex_mode_buy').classList.toggle('active',m==='buy');
+    document.getElementById('ex_mode_sell').classList.toggle('active',m==='sell');
+    calcExchange();
+}
+function calcExchange() {
+    const cur = document.getElementById('ex_currency').value;
+    const amt = parseFloat(document.getElementById('ex_amount').value)||0;
+    const code = cur.toLowerCase();
+    const spot = parseFloat(document.getElementById('spot_'+code).value)||0;
+    let finalRate, marginTxt;
+    if (cur==='USD') {
+        const mB = parseFloat(document.getElementById('margin_usd_buy').value)||0;
+        const mS = parseFloat(document.getElementById('margin_usd_sell').value)||0;
+        finalRate = exchangeMode==='buy' ? spot+mB : spot-mS;
+        marginTxt = exchangeMode==='buy' ? `+${mB} pts` : `-${mS} pts`;
+    } else {
+        const mB = parseFloat(document.getElementById(`margin_${code}_buy`).value)||0;
+        const mS = parseFloat(document.getElementById(`margin_${code}_sell`).value)||0;
+        finalRate = exchangeMode==='buy' ? spot*(1+mB/100) : spot*(1-mS/100);
+        marginTxt = exchangeMode==='buy' ? `+${mB}%` : `-${mS}%`;
+    }
+    document.getElementById('ex_res_spot').textContent   = spot.toFixed(4);
+    document.getElementById('ex_res_margin').textContent  = marginTxt;
+    document.getElementById('ex_res_rate').textContent    = finalRate.toFixed(4);
+    document.getElementById('final_total').textContent    = fmt(amt*finalRate,'CAD');
+}
+
+function setCountryMode(cc, mode) {
+    countryModes[cc] = mode;
+    const lower = cc.toLowerCase();
+    document.querySelectorAll(`#tab_transfer_${lower} .mode-btn`).forEach(b=>b.classList.remove('active'));
+    const btn = document.getElementById(`${lower}_mode_${mode}`);
+    if(btn) { btn.classList.add('active'); btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }
+
+    const lblMap = { send_usd: ['Amount to Send (USD)', 'Collect (CAD)'], spend_cad:['Total Cash (CAD)', 'Gets (USD)'], send_jod: ['Amount to Send (JOD)', 'Collect (CAD)'] };
+    const lbl = lblMap[mode] || lblMap.send_usd;
+    const amtLabel = document.getElementById('lbl_'+lower+'_amount');
+    if(amtLabel) amtLabel.textContent = lbl[0];
+    document.getElementById('lbl_total').textContent = lbl[1];
+
+    handleCountryAmountChange(cc);
+}
+
+function handleCountryAmountChange(cc) {
+    const lower = cc.toLowerCase();
+    const mode  = countryModes[cc];
+
+    if (!countryRateManual[cc]) { document.getElementById(lower+'_rate').value = getClientRate().toFixed(4); }
+    const rate  = ensureRate(lower+'_rate');
+    const cross = cc==='JO' ? (parseFloat(document.getElementById('cross_rate_jod').value)||1.4135) : 1;
+    const amt   = parseFloat(document.getElementById(lower+'_amount').value) || 0;
+
+    const usdAmt = inputToUSD(amt, mode, rate, cross);
+    applyAutoFee(cc, usdAmt);
+    calcCountryTransfer(cc);
+}
+
+function markCountryFeeManual(cc)  { countryFeeManual[cc] = true; handleCountryAmountChange(cc); }
+function markCountryRateManual(cc) { countryRateManual[cc] = true; calcCountryTransfer(cc); }
+function resetCountryDefaults(cc)  { countryRateManual[cc]=false; countryFeeManual[cc]=false; handleCountryAmountChange(cc); }
+
+function calcCountryTransfer(cc) {
+    const lower = cc.toLowerCase();
+    const inputVal = parseFloat(document.getElementById(lower+'_amount').value) || 0;
+    const fT   = document.getElementById(lower+'_fee_type').value;
+    const fV   = parseFloat(document.getElementById(lower+'_fee_val').value) || 0;
+    const rate = ensureRate(lower+'_rate');
+    const mode = countryModes[cc];
+    const cross = cc==='JO' ? (parseFloat(document.getElementById('cross_rate_jod').value)||1.4135) : 1;
+
+    let baseUSD=0, feeTxt='', subUSD=0, cadValue=0, cadFees=0;
+
+    if (mode === 'send_usd') {
+        baseUSD = inputVal;
+        if (fT==='percent')    { const f=baseUSD*(fV/100); subUSD=baseUSD+f; feeTxt=`${fV}% ($${fmtNum(f)} USD)`; cadValue=subUSD*rate; }
+        else if(fT==='fixed_usd'){ subUSD=baseUSD+fV; feeTxt=`$${fmtNum(fV)} USD`; cadValue=subUSD*rate; }
+        else                     { subUSD=baseUSD;     feeTxt=`$${fmtNum(fV)} CAD`; cadValue=subUSD*rate; cadFees=fV; }
+        document.getElementById('tr_res_base').textContent = fmt(baseUSD,'USD');
+        document.getElementById('final_total').textContent = fmt(cadValue+cadFees,'CAD');
+        document.getElementById('lbl_total').textContent = 'Collect (CAD)';
+    }
+    else if (mode === 'spend_cad') {
+        const totalCAD = inputVal;
+        if (fT==='fixed_cad')  { cadFees=fV; feeTxt=`$${fmtNum(fV)} CAD`; cadValue=totalCAD-cadFees; baseUSD=cadValue/rate; }
+        else if(fT==='fixed_usd'){ feeTxt=`$${fmtNum(fV)} USD`; cadValue=totalCAD; subUSD=cadValue/rate; baseUSD=subUSD-fV; }
+        else                     { feeTxt=`${fV}% Comm`; cadValue=totalCAD; subUSD=totalCAD/rate; baseUSD=subUSD*(1-fV/100); }
+        document.getElementById('tr_res_base').textContent = fmt(baseUSD,'USD');
+        document.getElementById('final_total').textContent = fmt(baseUSD,'USD');
+        document.getElementById('lbl_total').textContent = 'Gets (USD)';
+    }
+    else if (mode === 'send_jod') {
+        baseUSD = inputVal * cross;
+        if (fT==='percent')    { const f=baseUSD*(fV/100); subUSD=baseUSD+f; feeTxt=`${fV}% ($${fmtNum(f)} USD)`; cadValue=subUSD*rate; }
+        else if(fT==='fixed_usd'){ subUSD=baseUSD+fV; feeTxt=`$${fmtNum(fV)} USD`; cadValue=subUSD*rate; }
+        else                     { subUSD=baseUSD;     feeTxt=`$${fmtNum(fV)} CAD`; cadValue=subUSD*rate; cadFees=fV; }
+        document.getElementById('tr_res_base').textContent = fmt(baseUSD,'USD');
+        document.getElementById('final_total').textContent = fmt(cadValue+cadFees,'CAD');
+        document.getElementById('lbl_total').textContent = 'Collect (CAD)';
+    }
+
+    if (cc==='JO') { const jod = mode==='send_jod' ? inputVal : baseUSD/cross; document.getElementById('res_jod_final').textContent = 'JOD '+fmtNum(jod); }
+    if (cc==='PS') { document.getElementById('res_ps_city').textContent = selectedPSCity==='gaza'?'Gaza':'West Bank'; }
+
+    document.getElementById('tr_res_fee_display').textContent  = feeTxt;
+    document.getElementById('tr_res_rate_display').textContent = rate.toFixed(4);
+    document.getElementById('tr_res_sub_usd').textContent      = fmt(subUSD||baseUSD,'USD');
+    document.getElementById('tr_res_cad_equiv').textContent    = fmt(cadValue,'CAD');
+    document.getElementById('tr_res_cad_fees').textContent     = fmt(cadFees,'CAD');
+}
+
+function setSyriaMode(mode) {
+    syriaMode = mode;
+    document.querySelectorAll('#tab_transfer_sy .mode-btn').forEach(b=>b.classList.remove('active','syria-active'));
+    const btn = document.getElementById('sy_mode_'+mode);
+    btn.classList.add('active');
+    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    if(['syp_cad','syp_usd','receive_syp'].includes(mode)) btn.classList.add('syria-active');
+
+    const uS=document.getElementById('syria_usd_section'), sS=document.getElementById('syria_syp_section');
+    const sR=document.getElementById('syp_result_row'), rT=document.getElementById('resultTotal');
+    const gG=document.getElementById('syp_give_group'), rG=document.getElementById('syp_receive_group');
+    const pG=document.getElementById('syp_pay_currency_group'), sB=document.getElementById('sypResultBox');
+    const rB=document.getElementById('sypReverseResultBox');
+
+    if (mode==='syp_cad'||mode==='syp_usd') {
+        uS.style.display='none'; sS.style.display='block'; sR.style.display='block';
+        rT.classList.add('syria-mode');
+        gG.style.display='block'; rG.style.display='none'; pG.style.display='none';
+        sB.style.display='block'; rB.style.display='none';
+        document.getElementById('syp_result_label').textContent='Beneficiary Receives';
+        document.getElementById('lbl_syp_amount').textContent = mode==='syp_cad'?'Amount Gives (CAD)':'Amount Gives (USD)';
+        renderCitySelector(); calcSYPTransfer();
+    } else if (mode==='receive_syp') {
+        uS.style.display='none'; sS.style.display='block'; sR.style.display='block';
+        rT.classList.add('syria-mode');
+        gG.style.display='none'; rG.style.display='block'; pG.style.display='block';
+        sB.style.display='block'; rB.style.display='block';
+        document.getElementById('syp_result_label').textContent='Beneficiary Gets';
+        renderCitySelector(); calcReceiveSYP();
+    } else {
+        uS.style.display='block'; sS.style.display='none'; sR.style.display='none';
+        rT.classList.remove('syria-mode');
+        document.getElementById('lbl_sy_amount').textContent = mode==='send_usd'?'Amount to Send (USD)':'Total Cash (CAD)';
+        document.getElementById('lbl_total').textContent = mode==='send_usd'?'Collect (CAD)':'Gets (USD)';
+        handleSyriaAmountChange();
+    }
+}
+
+function handleSyriaAmountChange() {
+    if (!isSyriaRateManual) { document.getElementById('sy_rate').value = getClientRate().toFixed(4); }
+    const rate = ensureRate('sy_rate');
+    const amt  = parseFloat(document.getElementById('sy_amount').value) || 0;
+    let usdAmt = syriaMode === 'spend_cad' ? (rate > 0 ? amt / rate : 0) : amt;
+    applyAutoFee('SY', usdAmt);
+    calcSyriaTransfer();
+}
+
+function markSyriaFeeManual() {
+    isSyriaFeeManual = true;
+    const rate = ensureRate('sy_rate');
+    const amt  = parseFloat(document.getElementById('sy_amount').value) || 0;
+    const usdAmt = syriaMode === 'spend_cad' ? (rate>0 ? amt/rate : 0) : amt;
+    applyAutoFee('SY', usdAmt);
+}
+
+function calcSYPTransferAny() { syriaMode==='receive_syp' ? calcReceiveSYP() : calcSYPTransfer(); }
+
+function calcSYPTransfer() {
+    const amt = parseFloat(document.getElementById('syp_customer_amount').value)||0;
+    const fee = parseFloat(document.getElementById('syp_fee').value)||0;
+    const thr = parseFloat(document.getElementById('syp_fee_threshold').value)||500;
+    const city= syriaCities[selectedCity];
+    document.getElementById('fee_display').textContent = fee;
+    document.getElementById('threshold_display').textContent = thr;
+
+    let aFee = amt<thr ? fee : 0, net = amt-aFee;
+    let rate = syriaMode==='syp_usd' ? city.usdRate : city.cadRate;
+    let syp  = net * rate;
+
+    document.getElementById('syp_beneficiary_amount').textContent = fmtSYP(syp);
+    document.getElementById('syp_rate_info').textContent = `Rate: ${rate.toLocaleString()} SYP (${city.name})`;
+    const cur = syriaMode==='syp_usd'?'USD':'CAD';
+    document.getElementById('sy_res_base').textContent = fmt(amt,cur);
+    document.getElementById('sy_res_fee').textContent  = aFee>0 ? fmt(aFee,cur) : 'No fee';
+    document.getElementById('sy_res_rate').textContent = rate.toLocaleString()+' SYP';
+    document.getElementById('sy_res_syp').textContent  = fmtSYP(syp);
+    document.getElementById('sy_res_city').textContent = city.name;
+    document.getElementById('sy_res_cad').textContent  = syriaMode==='syp_usd'?'—':fmt(amt,'CAD');
+    document.getElementById('lbl_total').textContent   = syriaMode==='syp_usd'?'Collect (USD)':'Collect (CAD)';
+    document.getElementById('final_total').textContent = fmt(amt,cur);
+}
+
+function calcReceiveSYP() {
+    const target = parseFloat(document.getElementById('syp_target_amount').value)||0;
+    const pay    = document.getElementById('syp_pay_currency').value;
+    const fee    = parseFloat(document.getElementById('syp_fee').value)||0;
+    const thr    = parseFloat(document.getElementById('syp_fee_threshold').value)||500;
+    const city   = syriaCities[selectedCity];
+    document.getElementById('fee_display').textContent = fee;
+    document.getElementById('threshold_display').textContent = thr;
+
+    const rate = pay==='USD' ? city.usdRate : city.cadRate;
+    let net = rate>0 ? target/rate : 0;
+    let aFee=0, total;
+    if (pay==='CAD') {
+        aFee = net<thr ? fee : 0;
+        total = net + aFee;
+    } else {
+        const uR = parseFloat(document.getElementById('spot_usd').value)||1.35;
+        const tU = thr/uR;
+        aFee = net<tU ? fee/uR : 0;
+        total = net + aFee;
+    }
+
+    document.getElementById('syp_beneficiary_amount').textContent = fmtSYP(target);
+    document.getElementById('syp_rate_info').textContent = `Rate: ${rate.toLocaleString()} SYP (${city.name})`;
+    const cur = pay==='USD'?'USD':'CAD';
+    document.getElementById('syp_customer_must_pay').textContent = fmt(total,cur);
+    document.getElementById('syp_reverse_rate_info').textContent = aFee>0 ? `${fmt(net,cur)} + ${fmt(aFee,cur)} fee` : 'No fee (over threshold)';
+    document.getElementById('sy_res_base').textContent = fmt(net,cur);
+    document.getElementById('sy_res_fee').textContent  = aFee>0 ? fmt(aFee,cur) : 'No fee';
+    document.getElementById('sy_res_rate').textContent = rate.toLocaleString()+' SYP';
+    document.getElementById('sy_res_syp').textContent  = fmtSYP(target);
+    document.getElementById('sy_res_city').textContent = city.name;
+    document.getElementById('sy_res_cad').textContent  = pay==='CAD'?fmt(total,'CAD'):'—';
+    document.getElementById('lbl_total').textContent   = `Collect (${pay})`;
+    document.getElementById('final_total').textContent = fmt(total,cur);
+}
+
+function calcSyriaTransfer() {
+    if (['syp_cad','syp_usd'].includes(syriaMode)) return calcSYPTransfer();
+    if (syriaMode==='receive_syp') return calcReceiveSYP();
+
+    const inputVal = parseFloat(document.getElementById('sy_amount').value)||0;
+    const fT = document.getElementById('sy_fee_type').value;
+    const fV = parseFloat(document.getElementById('sy_fee_val').value)||0;
+    const rate = ensureRate('sy_rate');
+
+    let baseUSD=0, feeTxt='', cadValue=0, cadFees=0, subUSD=0;
+
+    if (syriaMode === 'send_usd') {
+        baseUSD = inputVal;
+        if(fT==='percent')     { const f=baseUSD*(fV/100); subUSD=baseUSD+f; feeTxt=`${fV}% ($${fmtNum(f)} USD)`; cadValue=subUSD*rate; }
+        else if(fT==='fixed_usd'){ subUSD=baseUSD+fV; feeTxt=`$${fmtNum(fV)} USD`; cadValue=subUSD*rate; }
+        else                     { subUSD=baseUSD; feeTxt=`$${fmtNum(fV)} CAD`; cadValue=subUSD*rate; cadFees=fV; }
+        document.getElementById('sy_res_base').textContent = fmt(baseUSD,'USD');
+        document.getElementById('final_total').textContent = fmt(cadValue+cadFees,'CAD');
+        document.getElementById('lbl_total').textContent   = 'Collect (CAD)';
+    } else {
+        const totalCAD = inputVal;
+        if(fT==='fixed_cad')   { cadFees=fV; feeTxt=`$${fmtNum(fV)} CAD`; cadValue=totalCAD-cadFees; baseUSD=cadValue/rate; }
+        else if(fT==='fixed_usd'){ feeTxt=`$${fmtNum(fV)} USD`; cadValue=totalCAD; subUSD=cadValue/rate; baseUSD=subUSD-fV; }
+        else                     { feeTxt=`${fV}% Comm`; cadValue=totalCAD; subUSD=totalCAD/rate; baseUSD=subUSD*(1-fV/100); }
+        document.getElementById('sy_res_base').textContent = fmt(baseUSD,'USD');
+        document.getElementById('final_total').textContent = fmt(baseUSD,'USD');
+        document.getElementById('lbl_total').textContent   = 'Gets (USD)';
+    }
+
+    document.getElementById('sy_res_fee').textContent  = feeTxt;
+    document.getElementById('sy_res_rate').textContent  = rate.toFixed(4);
+    document.getElementById('sy_res_cad').textContent   = fmt(cadValue,'CAD');
+}
+
+function selectSource(src) {
+    activeSource=src; localStorage.setItem('apiSource',src);
+    document.querySelectorAll('.api-source-btn').forEach(b=>b.classList.remove('active'));
+    document.getElementById('src_'+src).classList.add('active');
+    document.getElementById('setup_google').style.display  = src==='google'?'block':'none';
+    document.getElementById('setup_free').style.display    = src==='free'?'block':'none';
+    document.getElementById('setup_api_key').style.display = src==='api_key'?'block':'none';
+    updateSourceDisplay();
+}
+function updateSourceDisplay() {
+    const n={free:'🆓 Free API',google:'📊 Google Sheets',api_key:'🔐 Custom API Key'};
+    document.getElementById('currentSourceName').textContent = n[activeSource]||n.free;
+}
+async function saveGoogleUrl() {
+    const url=document.getElementById('google_script_url').value.trim(), st=document.getElementById('google_status');
+    if(!url){showToast('Enter a URL','error');return;}
+    try{const r=await fetch(url);const d=await r.json();if(d&&typeof d==='object'){localStorage.setItem('googleScriptUrl',url);showToast('Google Sheets connected!');applyExternalRates(d);}else showToast('Invalid format','error');}catch(e){showToast(e.message,'error');}
+}
+async function saveCustomKey() {
+    const key=document.getElementById('custom_api_key').value.trim(), prov=document.getElementById('api_provider').value, st=document.getElementById('custom_status');
+    if(!key){showToast('Enter a key','error');return;}
+    try{const url=API_PROVIDERS[prov].urlTemplate.replace('{KEY}',key);const r=await fetch(url);const d=await r.json();if(d.error||d.error_type)showToast('Invalid key','error');else{localStorage.setItem('customApiKey',key);localStorage.setItem('customApiProvider',prov);showToast(API_PROVIDERS[prov].name+' connected!');}}catch(e){showToast(e.message,'error');}
+}
+function applyExternalRates(data) {
+    CURRENCIES.forEach(c=>{if(data[c]){const el=document.getElementById('spot_'+c.toLowerCase());if(el)el.value=parseFloat(data[c]).toFixed(4);}});
+    document.getElementById('lastUpdated').textContent='Last sync: '+new Date().toLocaleTimeString();
+    document.getElementById('liveBadge').style.display='flex';
+    recalcAll(); saveRates();
+}
+async function fetchRates() {
+    try{if(activeSource==='google')await fetchGoogleRates();else if(activeSource==='api_key')await fetchCustomApiRates();else await fetchFreeRates();}catch(e){showToast('Failed: '+e.message,'error');}
+}
+async function fetchGoogleRates(){const url=localStorage.getItem('googleScriptUrl');if(!url){showToast('Configure Google URL','error');return;}const r=await fetch(url);const d=await r.json();applyExternalRates(d);showToast('Updated from Google!');}
+async function fetchFreeRates(){const r=await fetch(FREE_API);const d=await r.json();if(d.rates){CURRENCIES.forEach(c=>{if(d.rates[c]){const el=document.getElementById('spot_'+c.toLowerCase());if(el)el.value=(1/d.rates[c]).toFixed(4);}});document.getElementById('lastUpdated').textContent='Last sync: '+new Date().toLocaleTimeString();document.getElementById('liveBadge').style.display='flex';recalcAll();saveRates();showToast('Updated from Free API!');}}
+async function fetchCustomApiRates(){const key=localStorage.getItem('customApiKey'),prov=localStorage.getItem('customApiProvider')||'exchangerate';if(!key){showToast('Configure API key','error');return;}const url=API_PROVIDERS[prov].urlTemplate.replace('{KEY}',key);const r=await fetch(url);const d=await r.json();let rates={};if(prov==='exchangerate')rates=d.conversion_rates||{};else if(prov==='openexchange'){const cR=d.rates?.CAD||1;CURRENCIES.forEach(c=>{if(d.rates[c])rates[c]=d.rates[c]/cR;});}else if(prov==='currencylayer'){const q=d.quotes||{};CURRENCIES.forEach(c=>{if(q['CAD'+c])rates[c]=q['CAD'+c];});}CURRENCIES.forEach(c=>{if(rates[c]){const el=document.getElementById('spot_'+c.toLowerCase());if(el)el.value=(1/rates[c]).toFixed(4);}});document.getElementById('lastUpdated').textContent='Last sync: '+new Date().toLocaleTimeString();document.getElementById('liveBadge').style.display='flex';recalcAll();saveRates();showToast(`Updated from ${API_PROVIDERS[prov].name}!`);}
+
+function recalcAll() {
+    calcExchange(); updateQuickRates();
+    if (currentTab==='transfer_sy') {
+        if (['send_usd','spend_cad'].includes(syriaMode)) handleSyriaAmountChange();
+        else calcSYPTransferAny();
+    } else if (currentTab.startsWith('transfer_')) {
+        const cc = currentTab.replace('transfer_','').toUpperCase();
+        if (['JO','LB','PS','EG','IQ'].includes(cc)) handleCountryAmountChange(cc);
+    }
+}
+function updateQuickRates() {
+    ['usd','eur','gbp','jod'].forEach(c=>{const el=document.getElementById('quick_'+c),sp=document.getElementById('spot_'+c);if(el&&sp)el.textContent=parseFloat(sp.value).toFixed(4);});
+}
+
+function printReceipt() {
+    document.getElementById('p_name').textContent    = document.getElementById('kyc_name').value||'—';
+    document.getElementById('p_address').textContent  = document.getElementById('kyc_address').value||'—';
+    document.getElementById('p_id_num').textContent   = document.getElementById('kyc_id_num').value||'—';
+    const d=new Date();
+    document.getElementById('p_date').textContent = d.toLocaleDateString()+' '+d.toLocaleTimeString();
+    document.getElementById('p_ref').textContent  = 'R-'+Math.floor(Math.random()*1000000);
+
+    document.getElementById('p_syp_row').style.display  = 'none';
+    document.getElementById('p_city_row').style.display  = 'none';
+
+    if (currentTab==='exchange') {
+        document.getElementById('p_service').textContent = 'CASH EXCHANGE ('+exchangeMode.toUpperCase()+')';
+        document.getElementById('p_amount').textContent  = document.getElementById('ex_amount').value+' '+document.getElementById('ex_currency').value;
+        document.getElementById('p_rate').textContent    = document.getElementById('ex_res_rate').textContent;
+        document.getElementById('p_fee').textContent     = 'Included in Rate';
+    } else if (currentTab==='transfer_sy' && ['syp_cad','syp_usd','receive_syp'].includes(syriaMode)) {
+        document.getElementById('p_service').textContent = 'TRANSFER TO SYRIA (SYP)';
+        document.getElementById('p_amount').textContent  = document.getElementById('sy_res_base').textContent;
+        document.getElementById('p_syp_row').style.display = 'flex';
+        document.getElementById('p_syp_amt').textContent = document.getElementById('sy_res_syp').textContent;
+        document.getElementById('p_city_row').style.display = 'flex';
+        document.getElementById('p_city').textContent    = syriaCities[selectedCity].name;
+        document.getElementById('p_rate').textContent    = document.getElementById('sy_res_rate').textContent;
+        document.getElementById('p_fee').textContent     = document.getElementById('sy_res_fee').textContent;
+    } else if (currentTab==='transfer_sy') {
+        document.getElementById('p_service').textContent = 'TRANSFER TO SYRIA';
+        document.getElementById('p_amount').textContent  = document.getElementById('sy_res_base').textContent;
+        document.getElementById('p_rate').textContent    = document.getElementById('sy_res_rate').textContent;
+        document.getElementById('p_fee').textContent     = document.getElementById('sy_res_fee').textContent;
+    } else if (currentTab==='transfer_ps') {
+        document.getElementById('p_service').textContent = 'TRANSFER TO PALESTINE';
+        document.getElementById('p_amount').textContent  = document.getElementById('tr_res_base').textContent;
+        document.getElementById('p_rate').textContent    = document.getElementById('tr_res_rate_display').textContent;
+        document.getElementById('p_fee').textContent     = document.getElementById('tr_res_fee_display').textContent;
+        document.getElementById('p_city_row').style.display = 'flex';
+        document.getElementById('p_city').textContent    = selectedPSCity==='gaza'?'Gaza':'West Bank';
+    } else {
+        const names = {transfer_jo:'JORDAN',transfer_lb:'LEBANON',transfer_eg:'EGYPT',transfer_iq:'IRAQ'};
+        document.getElementById('p_service').textContent = 'TRANSFER TO '+(names[currentTab]||'');
+        document.getElementById('p_amount').textContent  = document.getElementById('tr_res_base').textContent;
+        document.getElementById('p_rate').textContent    = document.getElementById('tr_res_rate_display').textContent;
+        document.getElementById('p_fee').textContent     = document.getElementById('tr_res_fee_display').textContent;
+    }
+    document.getElementById('p_total').textContent = document.getElementById('final_total').textContent;
+    window.print();
+}
+
+document.addEventListener('keydown', e => { if(e.key==='Escape'){closeSettingsModal();closeReceiptModal();closeApiModal();} });
+init();
+</script>
+</body>
+</html>
